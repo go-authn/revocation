@@ -1,6 +1,6 @@
 github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6NIQQ7OS05n1F4g=
-github.com/go-fleettools/fuzzrun v0.5.0 h1:1P2UXNdGOzOqoiy3iEwiqgGOTC+Tt5Qb3iUZPhr8d6M=
-github.com/go-fleettools/fuzzrun v0.5.0/go.mod h1:k/FebwTfY+p4g6cOm/t2FSyLXDtzVPLwBgJaqhJXODA=
+github.com/go-fleettools/fuzzrun v0.10.0 h1:xwbgUc8ogajPvPP5plsjI0NrU5xRfYOZ/eMmLxOLb+I=
+github.com/go-fleettools/fuzzrun v0.10.0/go.mod h1:k/FebwTfY+p4g6cOm/t2FSyLXDtzVPLwBgJaqhJXODA=
 github.com/inconshreveable/mousetrap v1.1.0 h1:wN+x4NVGpMsO7ErUn/mUI3vEoE6Jt13X2s0bqwp9tc8=
 github.com/inconshreveable/mousetrap v1.1.0/go.mod h1:vpF70FUmC8bwa3OWnCshd2FqLfsEA9PFc4w1p2J65bw=
 github.com/russross/blackfriday/v2 v2.1.0/go.mod h1:+Rmxgy9KzJVeS9/2gXHxylqXiyQDYRxCVz55jmeOWTM=
