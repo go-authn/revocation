@@ -5,7 +5,7 @@ go 1.27.4
 tool github.com/go-fleettools/fuzzrun
 
 require (
-	github.com/go-fleettools/fuzzrun v0.5.0 // indirect
+	github.com/go-fleettools/fuzzrun v0.10.0 // indirect
 	github.com/inconshreveable/mousetrap v1.1.0 // indirect
 	github.com/spf13/cobra v1.10.2 // indirect
 	github.com/spf13/pflag v1.0.9 // indirect

@@ -4,11 +4,10 @@ name: fuzz
 # intermittently exits non-zero with "context deadline exceeded" when a worker does
 # not wind down within -fuzztime even though no crasher was found, which made it a
 # false-red PR gate. The deterministic seed-corpus run stays in ci.yml (blocking).
-# The fuzz step tolerates fuzzrun's exit 1 (a crasher, or the benign deadline
-# flake) so the flake never reds this workflow; any real crasher is printed in the
-# summary and its input is uploaded as an artifact (add it under testdata/fuzz to
-# turn it into a permanent ci.yml regression case). Exit 2, a run that could not
-# be made, is red.
+# The fuzz step fails on any non-zero fuzzrun exit (1 = a crash or failure,
+# 2 = a run that could not be made); a crasher's input is uploaded as an
+# artifact (add it under testdata/fuzz to turn it into a permanent ci.yml
+# regression case).
 #
 # The targets are NOT listed here. fuzzrun finds every `func FuzzXxx(f *testing.F)`
 # by parsing the test files, so a new target is fuzzed without anyone remembering
@@ -30,18 +29,19 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
         with: { go-version: '1.27.4' }
-      # fuzzrun exits 2 when the run could not be made (no targets, go missing,
-      # a toolchain it refuses): that is red. It exits 1 for a CRASH or for the
-      # benign deadline flake: tolerated here, the summary names any crasher and
-      # its corpus is uploaded below. A blanket continue-on-error hid exactly the
-      # first case: a run that never started was reported green.
+      # fuzzrun (>= v0.7.0) exits 1 for at least one FAIL or CRASH, and 2 when
+      # the run could not be made (no targets, go missing, a toolchain it
+      # refuses). Both are red: tolerating exit 1 kept the lane green over a
+      # real crasher. The benign "context deadline exceeded" flake is its own
+      # DEADLINE verdict and no longer exits 1. The crasher's corpus is
+      # uploaded below either way.
       - name: fuzz every target (found by parsing, not listed)
         run: |
           set +e
           "$(go -C "${{ github.workspace }}/tools/fuzzrun" tool -n github.com/go-fleettools/fuzzrun)" run --time 3m --jobs 2 --parallel 2 --logs fuzz-logs
           status=$?
-          if [ "$status" -ge 2 ]; then
-            echo "::error::fuzzrun could not run (exit $status)"
+          if [ "$status" -ne 0 ]; then
+            echo "::error::fuzzrun failed (exit $status: 1 = a crash or failure, 2 = could not run)"
             exit "$status"
           fi
       - name: upload any fuzz-discovered corpus
