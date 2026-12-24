@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
-        with: { go-version: '1.27.4' }
+        with: { go-version: '1.27.5' }
       # fuzzrun (>= v0.7.0) exits 1 for at least one FAIL or CRASH, and 2 when
       # the run could not be made (no targets, go missing, a toolchain it
       # refuses). Both are red: tolerating exit 1 kept the lane green over a
