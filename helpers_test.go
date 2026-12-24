@@ -25,12 +25,11 @@ import (
 )
 
 // sshKeygen is the judge of what OpenSSH accepts. It is required where
-// REVOCATION_REQUIRE_OPENSSH=1 (the linux and macOS CI lanes) and skipped
-// elsewhere.
+// REVOCATION_REQUIRE_OPENSSH=1 (the linux CI lane) and skipped on Windows.
 func sshKeygen(t *testing.T) string {
 	t.Helper()
 	if runtime.GOOS == "windows" {
-		t.Skip("the OpenSSH judge runs on the linux and darwin lanes")
+		t.Skip("the OpenSSH judge runs on the linux lane")
 	}
 	p, err := exec.LookPath("ssh-keygen")
 	if err != nil {
