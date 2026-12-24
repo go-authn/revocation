@@ -1,6 +1,6 @@
 module github.com/go-authn/revocation
 
-go 1.27.4
+go 1.27.5
 
 require (
 	github.com/go-authn/harden v0.2.0
