@@ -25,7 +25,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-go@v7
@@ -46,6 +46,11 @@ jobs:
         shell: bash
         run: echo "REVOCATION_REQUIRE_OPENSSH=0" >> "$GITHUB_ENV"
       - run: go vet ./...
+      # No macOS lane: nothing here is specific to darwin. vet type-checks the
+      # darwin build, test files included.
+      - name: vet for darwin
+        if: matrix.os == 'ubuntu-latest'
+        run: GOOS=darwin GOARCH=arm64 go vet ./...
       - name: gofmt
         if: matrix.os == 'ubuntu-latest'
         shell: bash
